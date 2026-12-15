@@ -1,0 +1,6 @@
+<ul class="posts">
+  {% assign limit = include.limit | default: 1000 %}
+  {% for post in include.posts limit: limit %}
+  <li><a href="{{ site.baseurl }}{{ post.url }}"><span class="t">{{ post.title }}</span><span class="d">{{ post.date | date: "%Y·%m" }}</span></a></li>
+  {% endfor %}
+</ul>

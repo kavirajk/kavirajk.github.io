@@ -1,48 +1,62 @@
 # Permalinks
-#
-# Use of `relative_permalinks` ensures post links from the index work properly.
 permalink:           "/:title/"
-future: True
+future:              true
+
+# Build
+markdown:            kramdown
+highlighter:         rouge
 plugins:
-  - jekyll-paginate
-  - kramdown
   - jekyll-gist
-  - pygments.rb
-markdown: kramdown
-# Setup
+exclude:
+  - README.md
+  - LICENSE.md
+  - _design-preview
+
+# Site
 title:               Kaviraj
 tagline:             notes & thoughts
-description:	     Kaviraj's notes & thoughts
+description:         Kaviraj's notes & thoughts
 url:                 https://kaviraj.me
-enforce_ssl:         kaviraj.me
-paginate:            4
 baseurl:             ""
 
-# Assets
-#
-# We specify the directory for Jekyll so we can use @imports.
-sass:
-  sass_dir:          _sass
-  style:            :compressed
+# Homepage intro. Edit freely; markdown is allowed in `bio`.
+role:                core database engineer @ clickhouse
+bio: |
+  I like to build and read about **high-performance systems**. Interested in
+  databases, linux, and low-level programming.
+quote:               What I cannot create, I do not understand.
+quote_author:        Richard Feynman
+recent_posts:        6
+
+# Homepage project cards (optional). Uncomment to show a "## projects" section.
+# projects:
+#   - name:            my-project
+#     url:             https://github.com/kavirajk/my-project
+#     description:     One line about it.
 
 # About/contact
 author:
   name:              Kaviraj Kanagaraj
-  url:               https://twitter.com/kvrajk
   email:             kavirajkanagaraj@gmail.com
+social:
+  - name:            GitHub
+    icon:            github
+    url:             https://github.com/kavirajk
+  - name:            LinkedIn
+    icon:            linkedin
+    url:             https://www.linkedin.com/in/kavirajk
+  - name:            X
+    icon:            x
+    url:             https://x.com/kvrajk
+  - name:            RSS feed
+    icon:            rss
+    url:             /atom.xml
 
-# Custom vars
-version:             4.0.0
-github:
-  repo:              https://github.com/kavirajk/kavirajk.github.io
-
-# Tagging settings
-tag_title_prefix:   "Posts tagged #"
-tag_title_suffix:   ""
+nav:
+  - title:           writing
+    url:             /archive/
+  - title:           tags
+    url:             /tags/
 
 # Conversion
-excerpt_separator: "<!--break-->"
-
-pages_list:
-  Archive: '/archive'
-  Tags: '/tags/'
+excerpt_separator:   "<!--break-->"

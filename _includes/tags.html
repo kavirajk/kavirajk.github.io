@@ -1,0 +1,6 @@
+{% if include.tags.size > 0 %}
+<div class="tags">
+  {% assign sorted = include.tags | sort %}
+  {% for tag in sorted %}<a href="{{ site.baseurl }}/tag/{{ tag }}/">{{ tag }}</a>{% endfor %}
+</div>
+{% endif %}

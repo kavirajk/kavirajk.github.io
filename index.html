@@ -1,50 +1,25 @@
 ---
 layout: default
-title: Home
 ---
-<script type="text/javascript"
-	src="http://s7.addthis.com/js/300/addthis_widget.js#pubid=ra-5634d4345ba10a99"
-	async="async"></script>
-<div class="addthis_native_toolbox"></div>
-<div class="posts">
-  {% for post in paginator.posts %}
-  <article class="post">
-    <h1 class="post-title">
-      <a href="{{ site.baseurl }}{{ post.url }}">
-        {{ post.title }}
-      </a>
-    </h1>
+<section class="intro">
+  <h1>{{ site.author.name }}</h1>
+  <div class="role">{{ site.role }}</div>
+  {{ site.bio | markdownify }}
+  {% if site.quote %}<blockquote class="quote">"{{ site.quote }}" <cite>&mdash; {{ site.quote_author }}</cite></blockquote>{% endif %}
+  <div class="links">
+    {% for s in site.social %}<a href="{{ s.url }}" aria-label="{{ s.name }}" title="{{ s.name }}">{% include icon.html name=s.icon %}</a>{% endfor %}
+  </div>
+</section>
 
-    <time datetime="{{ post.date | date_to_xmlschema }}" class="post-date">{{ post.date | date_to_string }}</time>
+<h2 class="section">writing</h2>
+{% include post-list.html posts=site.posts limit=site.recent_posts %}
+{% if site.posts.size > site.recent_posts %}<a class="all" href="{{ site.baseurl }}/archive/">all posts &rarr;</a>{% endif %}
 
-    {{ post.excerpt }}
-    {% capture content_workds %}
-    {{ post.content | number_of_words }}
-    {% endcapture %}
-
-    {% capture excerpt_words %}
-    {{ post.excerpt | number_of_words }}
-    {% endcapture %}
-
-    {% if excerpt_words != content_workds %}
-    <p><a class="btn btn-sm btn-primary " href="{{site.baseurl}}{{post.url}}/#read-more" role="button">Read More <i class ="fa fa-arrow-circle-right"></i></a></p>
-    {% endif %}
-
-    {% include tagsforpost.html tags=post.tags %}
-
-  </article>
+{% if site.projects.size > 0 %}
+<h2 class="section">projects</h2>
+<div class="projects">
+  {% for p in site.projects %}
+  <a href="{{ p.url }}"><b>{{ p.name }} &nearr;</b><span>{{ p.description }}</span></a>
   {% endfor %}
 </div>
-
-<div class="pagination">
-  {% if paginator.next_page %}
-    <a class="pagination-item older" href="{{ paginator.next_page_path | prepend: site.baseurl }}">Older</a>
-  {% else %}
-    <span class="pagination-item older">Older</span>
-  {% endif %}
-  {% if paginator.previous_page %}
-    <a class="pagination-item newer" href="{{ paginator.previous_page_path | prepend: site.baseurl }}">Newer</a>
-  {% else %}
-    <span class="pagination-item newer">Newer</span>
-  {% endif %}
-</div>
+{% endif %}

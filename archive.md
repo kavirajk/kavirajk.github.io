@@ -1,11 +1,10 @@
 ---
-layout: page
-title: Archive
-permalink: archive/
+layout: default
+title: Writing
+permalink: /archive/
 ---
-
-## Blog posts
-
-{% for post in site.posts %}
-*  {{ post.date | date_to_string }} &raquo; [{{ post.title}}]({{ post.url }})
+{% assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in by_year %}
+<h2 class="section">{{ year.name }}</h2>
+{% include post-list.html posts=year.items %}
 {% endfor %}
